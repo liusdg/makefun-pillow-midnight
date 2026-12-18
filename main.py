@@ -21,6 +21,16 @@ def char_count():
     return len(compose_line())
 
 
+def is_midnight_text():
+    """Confirm the entry opens as a midnight text message."""
+    return compose_line().startswith("12:")
+
+
+def ends_with_period():
+    """The judge requires the pillow line to finish with a period."""
+    return compose_line().endswith(".")
+
+
 def main():
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
